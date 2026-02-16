@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <script>
+        var questions = [
+            { q: "First Question", options: ["Option 1", "Option 2", "Option 3", "Option 4"] },
+            { q: "Second Question", options: ["Option 1", "Option 2", "Option 3", "Option 4"] },
+            { q: "Third Question", options: ["Option 1", "Option 2", "Option 3", "Option 4"] },
+            { q: "Fourth Question", options: ["Option 1", "Option 2", "Option 3", "Option 4"] }
+        ];
+
+        var index = 0;
+        var sec = 45;
+        var timer;
+
+        var login = document.createElement('div');
+        var inName = document.createElement('input'); inName.placeholder = "Name";
+        var inPhone = document.createElement('input'); inPhone.placeholder = "Phone";
+        var inReg = document.createElement('input'); inReg.placeholder = "Reg No";
+        var btnStart = document.createElement('button'); btnStart.innerText = "Start";
+
+        login.append(inName, document.createElement('br'), inPhone, document.createElement('br'), inReg, document.createElement('br'), btnStart);
+        document.body.appendChild(login);
+
+        var quiz = document.createElement('div');
+        quiz.style.display = 'none';
+        var displayTime = document.createElement('b');
+        var displayQ = document.createElement('p');
+        var displayOpt = document.createElement('div');
+        var btnNext = document.createElement('button'); btnNext.innerText = "Next";
+
+        quiz.append(displayTime, displayQ, displayOpt, btnNext);
+        document.body.appendChild(quiz);
+
+        var result = document.createElement('div');
+        result.style.display = 'none';
+        result.innerHTML = "<h3>Submitted.</h3>";
+        document.body.appendChild(result);
+
+        function startQuiz() {
+            login.style.display = 'none';
+            quiz.style.display = 'block';
+            load();
+        }
+
+        function load() {
+            if (index >= questions.length) {
+                quiz.style.display = 'none';
+                result.style.display = 'block';
+                clearInterval(timer);
+                return;
+            }
+
+            sec = 45;
+            displayTime.innerText = "Time: " + sec;
+            displayQ.innerText = questions[index].q;
+            displayOpt.innerHTML = "";
+
+            for (var i = 0; i < questions[index].options.length; i++) {
+                var r = document.createElement('input');
+                r.type = 'radio';
+                r.name = 'choice';
+                displayOpt.append(r, questions[index].options[i], document.createElement('br'));
+            }
+
+            clearInterval(timer);
+            timer = setInterval(function() {
+                sec--;
+                displayTime.innerText = "Time: " + sec;
+                if (sec <= 0) next();
+            }, 1000);
+        }
+
+        function next() {
+            index++;
+            load();
+        }
+
+        btnStart.onclick = startQuiz;
+        btnNext.onclick = next;
+    </script>
+</body>
+</html>
