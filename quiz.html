@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Quiz(html)</title>
+    </head>
+<body>
+    <h2>Quiz Assessment</h2>
+
+  <div id="login">
+    <input id="userName" placeholder="Name"><br>
+    <br>
+    <input id="phone" placeholder="Phone"><br>
+    <br>
+    <input id="regNo" placeholder="Reg No"><br>
+    <br>
+    <button onclick="startQuiz()">Start</button>
+  </div>
+
+  <div id="quiz" style="display:none">
+    <b>Time Left: <span id="timer">45</span>s</b>
+    <p id="questionText"></p>
+    <div id="optionsDiv"></div><br>
+    <button onclick="nextQuestion()">Next</button>
+  </div>
+
+  <div id="result" style="display:none">
+    <h3>Assessment Submitted Successfully.</h3>
+  </div>
+
+  <script>
+    var questions = [
+      { q: "First Question", options: ["Option 1", "Option 2","Option 3","Option 4"] },
+      { q: "Second Question", options: ["Option 1", "Option 2","Option 3","Option 4"] },
+      { q: "Third Question", options: ["Option 1", "Option 2","Option 3","Option 4"] },
+      { q: "Fourth Question", options: ["Option 1", "Option 2","Option 3","Option 4"] }
+    ];
+
+    var currentIndex = 0;
+    var seconds = 45;
+    var intervalId;
+
+    function startQuiz(){
+      document.getElementById('login').style.display = 'none';
+      document.getElementById('quiz').style.display = 'block';
+      displayQuestion();
+    }
+
+    function displayQuestion(){
+      if(currentIndex >= questions.length){
+        showFinal();
+        return;
+      }
+      seconds = 45;
+      document.getElementById('timer').innerHTML = seconds;
+      var currentQ = questions[currentIndex];
+      document.getElementById('questionText').innerHTML = currentQ.q;
+      var htmlContent = "";
+      for(var j = 0; j < currentQ.options.length; j++){
+        htmlContent += '<input type="radio" name="choice">' + currentQ.options[j] + '<br>';
+      }
+      document.getElementById('optionsDiv').innerHTML = htmlContent;
+      clearInterval(intervalId);
+      intervalId = setInterval(function() {
+        seconds--;
+        document.getElementById('timer').innerHTML = seconds;
+        if (seconds <= 0) {
+          nextQuestion();
+        }
+      }, 1000);
+    }
+    function nextQuestion() {
+      currentIndex++;
+      displayQuestion();
+    }
+    function showFinal() {
+      clearInterval(intervalId);
+      document.getElementById('quiz').style.display = 'none';
+      document.getElementById('result').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
