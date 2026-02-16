@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { font-family: sans-serif; margin: 0; background: white; }
+  
+  .page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    padding: 40px;
+    box-sizing: border-box;
+    background: white;
+    display: none;
+  }
+
+  .active {
+    display: block;
+  }
+
+  .timer-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 6px;
+    background: red;
+    width: 100%;
+    animation: fill 45s linear forwards;
+  }
+
+  @keyframes fill {
+    from { width: 100%; }
+    to { width: 0%; }
+  }
+
+  input[type="text"] { display: block; padding: 8px; width: 300px; margin-bottom: 15px; }
+  .options { margin: 20px 0; line-height: 2; }
+  button { padding: 10px 25px; cursor: pointer; background: #f0f0f0; border: 1px solid #ccc; }
+  button:hover { background: #e0e0e0; }
+</style>
+</head>
+<body>
+
+  <div class="page active" id="p1">
+    <h2>Quiz Assessment</h2>
+    <label>Name:</label>
+    <input type="text" id="userName">
+    <label>Phone:</label>
+    <input type="text">
+    <label>Registration Number:</label>
+    <input type="text">
+    <button onclick="begin()">Start</button>
+  </div>
+
+  <div class="page" id="p2">
+    <div class="timer-bar"></div>
+    <h3>First Question</h3>
+    <div class="options">
+      <input type="radio" name="q1"> Option 1<br>
+      <input type="radio" name="q1"> Option 2<br>
+      <input type="radio" name="q1"> Option 3<br>
+      <input type="radio" name="q1"> Option 4
+    </div>
+    <button onclick="nextStep()">Submit</button>
+  </div>
+
+  <div class="page" id="p3">
+    <div class="timer-bar"></div>
+    <h3>Second Question</h3>
+    <div class="options">
+      <input type="radio" name="q2"> Option 1<br>
+      <input type="radio" name="q2"> Option 2<br>
+      <input type="radio" name="q2"> Option 3<br>
+      <input type="radio" name="q2"> Option 4
+    </div>
+    <button onclick="nextStep()">Submit</button>
+  </div>
+
+  <div class="page" id="p4">
+    <div class="timer-bar"></div>
+    <h3>Third Question</h3>
+    <div class="options">
+      <input type="radio" name="q3"> Option 1<br>
+      <input type="radio" name="q3"> Option 2<br>
+      <input type="radio" name="q3"> Option 3<br>
+      <input type="radio" name="q3"> Option 4
+    </div>
+    <button onclick="nextStep()">Submit</button>
+  </div>
+
+  <div class="page" id="p5">
+    <div class="timer-bar"></div>
+    <h3>Fourth Question</h3>
+    <div class="options">
+      <input type="radio" name="q4"> Option 1<br>
+      <input type="radio" name="q4"> Option 2<br>
+      <input type="radio" name="q4"> Option 3<br>
+      <input type="radio" name="q4"> Option 4
+    </div>
+    <button onclick="nextStep()">Submit</button>
+  </div>
+
+  <div class="page" id="pDone">
+    <h3>Assessment Submitted Successfully.</h3>
+  </div>
+
+<script>
+  var currentStep = 1;
+  var autoTimer;
+
+  function begin() {
+    if(document.getElementById('userName').value == "") return alert("Please enter your name");
+    nextStep();
+  }
+
+  function nextStep() {
+    clearTimeout(autoTimer);
+    
+    document.getElementById('p' + currentStep).classList.remove('active');
+    
+    currentStep++;
+    var nextDiv = document.getElementById('p' + currentStep);
+    
+    if (currentStep > 5) {
+        document.getElementById('pDone').classList.add('active');
+    } else {
+        nextDiv.classList.add('active');
+        autoTimer = setTimeout(nextStep, 45000);
+    }
+  }
+</script>
+
+</body>
+</html>
